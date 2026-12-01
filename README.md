@@ -63,3 +63,7 @@ Then send `/start` to the bot.
 ## Stack
 
 Java 21, Quarkus 3.39, Camel Quarkus (Camel 4.22), Lombok, Maven, GitHub Actions.
+
+## License
+
+[MIT](LICENSE).
