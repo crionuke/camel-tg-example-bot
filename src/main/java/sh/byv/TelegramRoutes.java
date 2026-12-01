@@ -1,6 +1,9 @@
 package sh.byv;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.camel.ProducerTemplate;
@@ -32,10 +35,6 @@ import org.apache.camel.component.telegram.model.payments.ShippingQuery;
 import org.apache.camel.component.telegram.model.payments.StarAmount;
 import org.apache.camel.component.telegram.model.payments.StarTransaction;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
-
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Slf4j
 @ApplicationScoped
@@ -409,7 +408,8 @@ public class TelegramRoutes extends RouteBuilder {
             exchange.getMessage().setBody(getMyStarBalanceMessage);
         });
 
-        final var starAmount = response.getMessage().getBody(MessageResultStarAmount.class).getStarAmount();
+        final var starAmount =
+                response.getMessage().getBody(MessageResultStarAmount.class).getStarAmount();
         log.info("{}", starAmount);
         return starAmount;
     }
@@ -421,8 +421,9 @@ public class TelegramRoutes extends RouteBuilder {
             exchange.getMessage().setBody(getStarTransactionsMessage);
         });
 
-        final var starTransactions =
-                response.getMessage().getBody(MessageResultStarTransactions.class).getStarTransactions();
+        final var starTransactions = response.getMessage()
+                .getBody(MessageResultStarTransactions.class)
+                .getStarTransactions();
 
         final var refundedTxIds = starTransactions.getTransactions().stream()
                 .filter(tx -> tx.getReceiver() != null && tx.getReceiver().asUser() != null)
