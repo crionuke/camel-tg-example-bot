@@ -49,8 +49,8 @@ The processor selects the action by the type of the incoming body: `IncomingMess
 
 ## Run
 
-Requirements: Java 21, a bot token from [@BotFather](https://t.me/BotFather) and, for the provider payments, a
-payment provider token. Telegram Stars need no provider token.
+Requirements: Java 21, a bot token from [@BotFather](https://t.me/BotFather) and a payment provider token. The app
+does not start without both variables. Telegram Stars do not use the provider token.
 
 ```bash
 export TG_AUTH_TOKEN=<bot token>
@@ -62,4 +62,4 @@ Then send `/start` to the bot.
 
 ## Stack
 
-Java 21, Quarkus 3.30, Camel Quarkus, `camel-telegram` 4.18.0, Lombok, Maven, GitHub Actions.
+Java 21, Quarkus 3.39, Camel Quarkus (Camel 4.22), Lombok, Maven, GitHub Actions.
